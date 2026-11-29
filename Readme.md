@@ -175,7 +175,7 @@ Pressing `Control + Z` places the current process in a background task and retur
 
 When you need to shift focus back to the background task, you can use `fg` to restore it.
 
-- However, in some operating systems like _fedora_, it tends to **suspend** the process insted.
+- However, in some operating systems like _fedora_, it tends to **suspend** the process instead.
 
 &nbsp;
 
@@ -323,15 +323,95 @@ Bash stands for **Bourne Again SHell**, and is arguably the _most common shell_ 
 
 &nbsp;
 
-### Command Options and Flags
+## Command Options & Flags
+
+Options, or flags, are **special arguments** you can pass to a command that **affect the way it behaves**.
+
+The two terms are used _interchangeably_.
+
+- Though "flags" tends to be used more specifically for options that serve as an _on/off_ toggle.
 
 &nbsp;
 
-&nbsp;
+### Command Options
+
+Options are typically prefixed with one(`-`) or two hyphen (`--`) symbols, which helps provide a visual distinction between an **option** and an **argument**.
 
 &nbsp;
 
+#### Long Form Syntax(`--`)
+
+Many applications, such as `ls`, accept a `--version` flag, which prints the current version of the application to the terminal instead of running the application's commands.
+
+Many applications also offer a `--help` flag, which prints instructions on how to use the application.
+
 &nbsp;
+
+#### The Short Form Syntax(`-`)
+
+The _one-hyphen_, or "_short-form_", syntax typically **uses options that are _a single letter_**.
+
+- For example, the `-a` flag with `ls` _lists all files_, including hidden files that start with a dot (`.`), like `.env`.
+
+The advantage of these short options is that you can **chain multiple flags together**. 
+
+instead of `ls --all --human-readable --size` you can use the single letters all at once with `ls -ahs`.
+
+&nbsp;
+
+#### Passing Values to Command Options
+
+Some options expect a value to be passed to them.
+
+How you pass that value _depends_ on whether the option **_requires_ a value**, _or_ only **accepts one _optionally_**.
+
+&nbsp;
+
+When a _short-form_(`-`) option **requires** a value, you typically _separate the value_ with a space(` `).
+
+- For example, here is the _short-form_ option for setting the `width` of the `ls` result:
+
+  ```bash
+  ls -w 50
+  ```
+
+&nbsp;
+
+When a _long-form_(`--`) option **requires** a value, GNU tools like ls accept the value **either** after an equal(`=`) symbol, _or_ separated by a space(` `).
+
+- Both of these commands set the same width:
+
+  ```bash
+  ls --width=50
+
+  ls --width 50
+  ```
+
+&nbsp;
+
+Some _long-form_(`--`) options only accept a value **optionally**.
+
+For these, the **value must be attached to the option** with an equal(`=`) symbol.
+
+- For example, the `--color` option of `ls` can be used on its own, _or_ with a value that includes or excludes colors:
+
+  ```bash
+  ls --color=never
+  ```
+
+  - if you wrote `ls --color never` instead, `ls` would treat `never` as a **positional argument**, the name of a file to list, rather than as the _value_ of `--color`.
+
+This distinction is important to know, to **avoid passing an _option value_ as a _positional argument_** by _mistake_.
+
+&nbsp;
+
+if you are ever unsure, remember you can usually use the `--help` flag to see the expected syntax for options.
+
+Or, just use the equal(`=`) symbol to pass in the _option value_ in _long-form_(`--`) options.
+
+&nbsp;
+
+##
 
 &nbsp;
 
