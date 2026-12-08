@@ -72,13 +72,13 @@ _Code editors_ focus primarily on the **text contents** of the _file_, whereas t
 
 ### The Command Line
 
-it is **a basic text input interface** which allows a user to enter "_commands_", usually in the form of a series of _characters_, and submit or execute them, usually by pressing the `Enter` key.
+A basic text interface where users type commands.
 
-- Command line interfaces usually exist within a terminal.
+CLIs _usually_ exist within a terminal.
 
 ### Terminal
 
-it is **a special application that offers a command line interface** to perform _system-level_ commands beyond the basic _read/write_ operations.
+The application that provides access to the command line.
 
 - Windows
   - Microsoft Terminal
@@ -92,9 +92,9 @@ it is **a special application that offers a command line interface** to perform 
   - ptyxis
   - yakuake
 
-### Terminal Emulators
+### Terminal Emulator
 
-These are applications that **wrap a basic terminal interface** to offer **additional features** and **functionalities**.
+Offers **additional features** and **functionalities** to a terminal.
 
 - kitty
 - terminator
@@ -103,11 +103,11 @@ These are applications that **wrap a basic terminal interface** to offer **addit
 
 ### Shell
 
-it is the software that **wraps the command line**, **interprets the inputs as commands**, and **returns the output**.
+interprets the commands entered into a terminal or a command line.
 
-- Powershell
 - bash
 - zsh
+- Powershell
 - fish
 
 &nbsp;
@@ -198,6 +198,8 @@ Bash stands for **Bourne Again SHell**, and is arguably the _most common shell_ 
 - `pwd`: Prints the **current working directory** to the terminal.
   - The "working directory" refers to the directory the terminal is currently _pointed at_.
 
+&nbsp;
+
 - `cd`: Allows you to **change directories**.
 
   ```bash
@@ -207,13 +209,17 @@ Bash stands for **Bourne Again SHell**, and is arguably the _most common shell_ 
   - The single dot(`.`) represents the current directory.
 
   - You can use the double-dot (`..`) syntax to **move up to the parent** directory.
+    - `../..`: Go back 2 directories.
+    - `../../..`: Go back 3 directories.
 
-  - You can use dash (`-`) to **go back** to the previous directory.
+  - You can use dash (`-`) to **go back** to the previous working directory.
 
   - You can specify an **absolute path**, prefixed with a forward slash (`/`)
     - Or a **relative path** with _no prefix_.
 
   - `~`: Represents the **home** folder.
+
+&nbsp;
 
 - `ls`: **Lists the contents** of your _current working directory_.
   - `-a` Flag: To see **hidden files**.
@@ -222,7 +228,7 @@ Bash stands for **Bourne Again SHell**, and is arguably the _most common shell_ 
     ls -a
     ```
 
-  - `-l` Flag: To see **file permissions**.
+  - `-l` Flag: To see files and folder in a **long list format**.
 
     ```bash
     ls -l
@@ -234,11 +240,71 @@ Bash stands for **Bourne Again SHell**, and is arguably the _most common shell_ 
     ls -la
     ```
 
-- `cat`: To **view the contents** of a file.
+&nbsp;
+
+- `find`: To view the current folder **structure**.
+
+  ```bash
+  find
+  ```
+
+  - To view the structure of a specific folder.
+
+    ```bash
+    find folder-name
+    ```
+
+  - To find a specific file or folder by its name.
+
+    ```bash
+    find -name file-or-folder-name
+    ```
+
+  - Search for files by name _pattern_.
+
+    ```bash
+    find . -name "*.txt"
+    ```
+
+    - `*` is a wildcard for _all_.
+
+  `NOTE:` You can also use `locate` or `plocate` to search for files and folders.
+
+  `NOTE:` Use `tree` for a better looking structure.
+
+&nbsp;
+
+- `more`: Display file contents **one screen at a time**, with _limited backward scrolling_ and _basic navigation_.
+
+  ```bash
+  more Readme.md
+  ```
+
+  - Use the Spacebar key to see more.
+  - Press `q` to quit.
+
+&nbsp;
+
+- `less`: View file contents **one page at a time** with _navigation_ options, including _scrolling_ backward and _searching_.
+
+  ```bash
+  less Readme.md
+  ```
+
+  - Use the Spacebar key to see more.
+  - Press `q` to quit.
+
+&nbsp;
+
+- `cat`: Show the **entire file content at once** without scrolling or navigation.
 
   ```bash
   cat Readme.md
   ```
+
+  - Useful for smaller files.
+
+&nbsp;
 
 - `mkdir`: **Creates a new directory**/folder.
 
@@ -246,13 +312,37 @@ Bash stands for **Bourne Again SHell**, and is arguably the _most common shell_ 
   mkdir directory-one
   ```
 
+  - To create a new directory inside an existing directory.
+
+    ```bash
+    mkdir existing-dir/new-dir-name
+    ```
+
+&nbsp;
+
+- `rmdir`: Remove an empty directory.
+
+  ```bash
+  rmdir directory-one
+  ```
+
+&nbsp;
+
 - `touch`: **Creates a new file**.
 
   ```bash
   touch Readme.md
   ```
 
-- `mv`: Allows you to **move a file _or_ directory** (_rename_).
+  - To create a file inside an existing directory.
+
+    ```bash
+    mkdir existing-dir/new-file-name
+    ```
+
+&nbsp;
+
+- `mv`: Allows you to **move a file** _or_ **directory** (_rename_, too.)
   - it takes the _old file name_ followed by the _new file name_.
 
     ```bash
@@ -265,7 +355,9 @@ Bash stands for **Bourne Again SHell**, and is arguably the _most common shell_ 
     mv old-folder to-the-new-folder
     ```
 
-- `cp`: To **copy a file _or_ directory** to a new location.
+&nbsp;
+
+- `cp`: To **copy a file** _or_ **directory** to a new location.
   - it takes the _file name_ followed by _a path to the new location_.
 
     ```bash
@@ -278,7 +370,9 @@ Bash stands for **Bourne Again SHell**, and is arguably the _most common shell_ 
     cp this-file ../to-a-parent-folder
     ```
 
-  - `-r` flag: Sometimes, in order to _copy a directory_, you'll need to pass this flag.
+  - `-r` Flag (recursively): Use this flag to ensure that every single file is copied.
+
+&nbsp;
 
 - `rm`: Allows you to **remove a file** (_delete_).
 
@@ -286,15 +380,17 @@ Bash stands for **Bourne Again SHell**, and is arguably the _most common shell_ 
   rm Readme.md
   ```
 
-  - `-r` Flag: **Removes a directory**.
+  - `-r` Flag (recursively): **Removes a directory** along with its contents.
 
     ```bash
     rm -r this-folder
     ```
 
-  - `-f` Flag: Sometimes a _file_ or _folder_ _might be protected_, and you'll need to include this flag in order to remove a _file_ or _directory_.
+  - `-f` Flag (forcefully): Sometimes a _file_ or _folder_ _might be protected_, and you'll need to include this flag in order to remove a _file_ or _directory_.
 
-    `NOTE`: Use `rm -fr` **very carefully!!**
+  `NOTE`: Use `rm -fr` **very carefully!!**
+
+&nbsp;
 
 - `echo`: Bash equivalent of a `console.log()` _or_ the `print()` function.
   - it takes a _string argument_, wrapped in quotes, and prints it to the terminal.
@@ -305,7 +401,9 @@ Bash stands for **Bourne Again SHell**, and is arguably the _most common shell_ 
     echo "i, existed." > readme.md
     ```
 
-    - `>>` Symbol: it will **append to the file**.
+    - `>>` Symbol: Use it to **append to a file**.
+
+&nbsp;
 
 - `man`: To see the **manual** for nearly any command.
 
@@ -314,6 +412,8 @@ Bash stands for **Bourne Again SHell**, and is arguably the _most common shell_ 
   ```
 
   - Press `q` to quit.
+
+&nbsp;
 
 - `--help` Flag: For **quick help** with any command.
 
@@ -353,7 +453,7 @@ The _one-hyphen_, or "_short-form_", syntax typically **uses options that are _a
 
 - For example, the `-a` flag with `ls` _lists all files_, including hidden files that start with a dot (`.`), like `.env`.
 
-The advantage of these short options is that you can **chain multiple flags together**. 
+The advantage of these short options is that you can **chain multiple flags together**.
 
 instead of `ls --all --human-readable --size` you can use the single letters all at once with `ls -ahs`.
 
@@ -411,9 +511,29 @@ Or, just use the equal(`=`) symbol to pass in the _option value_ in _long-form_(
 
 &nbsp;
 
-##
+## System Language & Keyboard Settings
+
+Many programming tools expect commands to use standard **English keyboard characters**.
+
+in _Bash_ and _PostgreSQL_, this is especially important for symbols like semicolons (`;`), quotation marks, slashes, and other special characters.
+
+if your operating system or keyboard layout uses a _non-English_ language configuration, some characters may behave differently than expected.
+
+This can lead to confusing errors when entering SQL commands or terminal commands.
+
+Characters to look out for:
+
+```pseudo
+; : / \ | ' " $ { } [ ] ( )
+```
+
+Switch to the **English (US)** keyboard layout for a frictionless experience.
+
+`NOTE:` Some non-English layouts treat characters like `'` and `"` as **dead keys**, meaning they wait for a _follow-up_ keystroke instead of typing immediately.
 
 &nbsp;
+
+##
 
 &nbsp;
 
