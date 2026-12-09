@@ -1,489 +1,556 @@
-<div align="center">
-    <a href="https://skywalkerSam.dev">
-        <img src="https://github.com/starboy-inc.png" alt="Starboy Logo" height=128>
-    </a>
-    <h1><a href="https://en.wikipedia.org/wiki/Database">Database</a> 101</h1>
-    introduction to Databases...
-</div>
+# [introduction To Databases](https://www.freecodecamp.org/learn/relational-databases-v9/)
+
+w/ freeCodeCamp.org
 
 &nbsp;
 
-# Basics
+## Code Editors & IDEs
 
-- Developed in the _1970s_
+### Code Editor
 
-- initially, Structured English Query Language (_SEQUEL_)
+A _code editor_ is **any application that allows you to edit code files**.
 
-- Database Management System (_DBMS_)
+- **Visual Studio Code**
+  - A **lightweight**, **_open-source_ code editor** by Microsoft that supports a wide range of programming languages and provides features like **debugging**, **syntax highlighting**, and **version control** through _extensions_.
+    - Highly **extensible** and can work with **many project types and languages**.
+      - Live Server
+      - ESLint
+      - Prettier
+      - Auto Rename Tag
+      - Better Comments
+      - Code Spell Checker
+      - Error Lens
+      - Pretty TypeScript Errors
+      - Indent Rainbow
+      - Colorize
 
-- Structured Query Language (_SQL_)
+  `Note`: You can download the PDF of _keyboard shortcuts_ for your specific operating system by going to the `Help` menu on the top left corner, and clicking `Keyboard Shortcuts Reference`.
 
-&nbsp;
+- **Sublime Text**
+  - For a **fast** and **versatile editing experience**, _Sublime Text_ offers _a sleek interface_ and support for a wide range of programming languages through customizable **syntax highlighting** and **plugins**.
 
-## Relational Databases (_RDBMS_)
-
-`SQL`
-
-`Schema`
-
-`Structured Data`
-
-- PostgreSQL
-- Oracle DB
-- MySQL
-- IBM DB2
-- Microsoft SQL Server
-- Apache Derby
-- MariaDB
-- SQLite
-- HyperSQL
-- TERADATA
+- **Notepad++**
+  - Windows users can also use _Notepad++_, **a free**, **open-source text and source code editor** that offers **syntax highlighting**, **code folding**, and a range of **plugins** to enhance productivity and customization.
 
 &nbsp;
 
-## _Non-Relational_ Databases
+#### _Cloud-based_ Editor
 
-`NoSQL`
+A _cloud-based_ editor is an online tool that allows users to **write**, **edit**, and **manage** code or text directly **through a web browser** without needing to install software locally.
 
-`Non-Structured Data`
+- **Replit**
+  - An _online platform_ that provides a **collaborative environment** for coding, allowing users to **write**, **run**, and **share code** in various programming languages directly from a web browser.
 
-- Redis
-- Apache CouchDB, "Time to relax"
-- Apache HBASE
-- HYPERTABLE
-- Cassandra
-- riak
-- MongoDB, Document Oriented - (MongoDB Query Language)
+- **GitHub Codespaces**
+  - A _cloud-based development environment_ that provides instant access to **a fully configured code editor** and **development tools** directly from GitHub, enabling seamless coding and collaboration.
 
-&nbsp;
-
-## [SQL Data Types](https://www.digitalocean.com/community/tutorials/sql-data-types)
-
-- Depending on different databases, some data type might not work in one while working flawlessly in another );
-- Data types often could be database specific!
-
-### Numeric
-
-- bit
-- tinyint
-- smallint
-- int
-- bigint
-- decimal
-- numeric
-- float
-- real
-
-### Date and Time
-
-- date
-- time
-- datetime
-- timestamp
-- year
-
-### Character and String
-
-- char
-- varchar
-- text
-
-### Binary (Not supported in MySQL)
-
-- binary
-- image
-
-### Miscellaneous
-
-- json
-- xml
+- **StackBlitz**
+  - Another _cloud-based editor_ that runs directly in the browser and lets you **build**, **test**, and **share** web projects without any local setup.
 
 &nbsp;
 
-## Getting started with _PostgreSQL_ (`psql`)
+### IDE
 
-- Windows w/ **WSL**
-- [DBeaver](https://dbeaver.io/download/) as _DBMS_
-<!-- - Or, just use [VS Code](https://code.visualstudio.com/) for everything... lol ;) -->
+An _IDE_, or _integrated development environment_, is **a full application that allows you to compile**, **run**, and **debug** your code while you edit it.
 
-### installation w/ _winget_
+- **Visual Studio**
+  - An _integrated development environment_ by Microsoft that provides **a comprehensive suite of tools for building**, **debugging**, and **deploying** applications across various platforms.
 
-```shell
-winget install dbeaver.dbeaver
-```
+- **Xcode**
+  - An _integrated development environment_ by Apple designed for **creating**, **coding**, and **debugging** applications for _macOS_, _iOS_, _watchOS_, and _tvOS_.
 
-### _APT_
-
-```shell
-sudo apt install postgresql
-```
-
-### Start _postgresql_
-
-```shell
-sudo systemctl start postgresql
-```
-
-- `stop`
-- `status`
-- `restart`
-
-### Log in as _root:_ `postgres`
-
-```shell
-sudo su - postgres
-```
-
-```shell
-psql -U postgres
-```
-
-### Create a db
-
-```shell
-createdb test
-```
-
-### Alter db
-
-- _user/password/etc._
-
-```shell
-ALTER USER username WITH PASSWORD 'new_password';
-```
-
-### New db user
-
-```shell
-CREATE USER starboy WITH PASSWORD 'helloworld...lol';
-```
-
-### Log In
-
-```shell
-psql -h localhost -U postgres -d test
-```
-
-### Create a new db
-
-```shell
-CREATE DATABASE test;
-```
-
-### List available dbs
-
-```shell
-\list
-```
-
-```shell
-\l
-```
-
-### List all users
-
-```shell
-\du
-```
-
-### Clear
-
-```shell
-\! clear
-```
-
-Yes, there's a space before `clear`
+- **Android Studio**
+  - Developed by Google, is an _integrated development environment_ specifically designed for **building**, **debugging**, and **testing** _Android_ applications.
 
 &nbsp;
 
-## Create a _table_
-
-```shell
-CREATE TABLE table_name (column_1 datatype, column_2 datatype, column_3 datatype);
-```
-
-`Tip`: You can do this too.)
-
-```shell
-create table users (name text, age smallint, birthday date);
-```
-
-- Semicolon ( `;` ) at the end of the syntax is `Important`!
-- `CTRL+C`
-
-### List all _tables_
-
-```shell
-\d
-```
-
-### Insert into a _table_
-
-```shell
-INSERT INTO table_name(column_1, column_2, column_3) VALUES (value_1, value_2, value_3);
-```
-
-```shell
-insert into users(name, age, birthday) values ('Sam', 3000, '2049-12-31');
-```
-
-### Select from a _table_
-
-```shell
-SELECT name, age, birthday FROM users;
-```
-
-<!-- `Tip:` Use Up & Down Arrow Keys to move through used commands in console. -->
+_Code editors_ focus primarily on the **text contents** of the _file_, whereas the _IDEs_ expose various **tools to manage your code**.
 
 &nbsp;
 
-## Frequently used _commands_
+## Bash Fundamentals
 
-```shell
-select * from table_name;
-```
+### The Command Line
 
-- Wildcard ( `*` )
+A basic text interface where users type commands.
 
-### Alter _table_
+CLIs _usually_ exist within a terminal.
 
-```shell
-ALTER TABLE table_name ADD column_name datatype;
-```
+### Terminal
 
-### Update value w/ _conditions_
+The application that provides access to the command line.
 
-```shell
-UPDATE table_name SET column_name = value WHERE column_identifier = column_value;
-```
+- Windows
+  - Microsoft Terminal
 
-### _AND_ | _OR_
+- Mac
+  - Terminal
+  - iTerm2
 
-```shell
-update users set score=0 where name='Sam' or name='Starboy';
-```
+- Linux
+  - gnome-terminal
+  - ptyxis
+  - yakuake
 
-### Filter _data_
+### Terminal Emulator
 
-- `case-sensitive`
-- `%` = whatever\*
+Offers **additional features** and **functionalities** to a terminal.
 
-```shell
-SELECT * FROM table_name WHERE column_name LIKE 'A%';
-```
+- kitty
+- terminator
+- tmux (multiplexer)
+- Ghostty
 
-### _vice-versa_
+### Shell
 
-```shell
-select * from users where name like '%a';
-```
+interprets the commands entered into a terminal or a command line.
 
-### Sorting through _data_
-
-- Descending order
-
-```shell
-SELECT * FROM table_name ORDER BY column_name DESC;
-```
-
-### _vice-versa_ (Ascending Order.)
-
-```shell
-select * from users order by score asc;
-```
+- bash
+- zsh
+- Powershell
+- fish
 
 &nbsp;
 
-## SQL _functions_ ()
-
-- `AVG()`
-
-```shell
-SELECT AVG(column_name) FROM table_name;
-```
-
-- `SUM()`
-
-```shell
-SELECT SUM(column_name) FROM table_name;
-```
-
-- `COUNT()`
-
-```shell
-SELECT COUNT(column_name) FROM table_name;
-```
+`Note`: All these terms are used interchangibily.)
 
 &nbsp;
 
-## Join _tables_
+## Basic Keyboard Shortcuts
 
-- _auto-incrementing_ IDs
+For _Linux_ and _macOS_, which can both trace their roots to **Unix**, many of these shortcuts will be the same.
 
-```shell
-CREATE TABLE login(
-  ID serial NOT NULL PRIMARY KEY,
-  secret VARCHAR (100) NOT NULL,
-  name text UNIQUE NOT NULL
-);
-```
-
-### Insert into _tables_
-
-```shell
-INSERT INTO login (secret,name) VALUES ('xyz', 'Sam');
-```
-
-### Read _table_
-
-```shell
- select * from login;
-```
-
-### Joining _users_ w/ _login_
-
-The real power of Relational Databases.
-
-- _Schemas_
-- Separation of concerns\*
-
-```shell
-SELECT * FROM table_1 JOIN table_2 ON table_1.identifier = table_2.identifier;
-```
-
-Here, _Sam_ is a foreign key in _login_ and in users, _Sam_ is a primary key
-
-```shell
-select * from users join login on users.name = login.name;
-```
+But for _Windows_, there will be some differences.
 
 &nbsp;
 
-## Delete from _table_
+### Arrow Keys
 
-```shell
-DELETE FROM table_name WHERE column='Something';
-```
+These two keys (_Up Arrow key_ & _Down Arrow key_) allow you to quickly **cycle through the commands you've previously run**.
 
-&nbsp;
+- To run the **last executed command** once again, use two exclamation points (`!!`).
 
-## Drop Table `!`
-
-`Note:` Be Careful with this!
-
-```shell
-DROP TABLE table_name;
-```
+- To run a specfic _command_ you've executed in the past, type `history`, and run the number associated with that paticular _command_ along with one exclamation point (`!`).
+  - `!6`
+  - `!9`
+  - `!69`
 
 &nbsp;
 
-<img src="./Resources/Memes/drop_database_prod.jpg" width=450>
+### The `Tab` Key
 
-`Tip:` Don't play with _prod_ environments!
+The `Tab` key can be used to **fill in the rest of the suggestion**, quickly populating your command line with the full syntax.
 
-<!-- ![*Intern after deleting the production database*](./Resources/Memes/drop_database_prod.jpg) -->
+However, suggestions will vary from shell to shell.
 
-&nbsp;
-
-## Drop Database `!`
-
-`Note:` Be **Extra Careful** with this `!`
-
-```shell
-DROP DATABASE database_name;
-```
-
-You can't drop the db you're currently logged in!
-
-## List available _dbs_
-
-- `\list`
-
-```shell
-\l
-```
-
-## Create a new database `prod`
-
-```shell
-CREATE DATABASE prod;
-```
-
-### Give database a structure: `users`
-
-```shell
-CREATE TABLE users (
-  id serial PRIMARY KEY,
-  name VARCHAR(100),
-  email text UNIQUE NOT NULL,
-  entries BIGINT DEFAULT 0,
-  joined TIMESTAMP NOT NULL
-);
-```
-
-### Verify Creation
-
-```shell
-\d
-```
-
-### Database: login
-
-```shell
-CREATE TABLE login (
-  id serial PRIMARY KEY,
-  hash varchar(100) NOT NULL,
-  email text UNIQUE not null
-);
-```
-
-### Verify.)
-
-```shell
-select * from login;
-```
-
-### Clear screen
-
-```shell
-\! clear
-```
-
-<!--
-Use a framework like [knex](https://knexjs.org/) or, [pg-promise](https://vitaly-t.github.io/pg-promise/) to connect backend with the database... -->
+- if you're using `zsh`, you can install `zsh-autosuggestions` for better suggestions.
 
 &nbsp;
 
-## PostgreSQL `Info`
+### `Control + L`
 
-```shell
-psql --version
-```
+To clear the terminal.
 
-```shell
-psql -V
-```
+You can also type `clear` to clear the terminal.
+
+- if you're using _command prompt_ for some reason, you can type `cls` to clear the screen.
 
 &nbsp;
 
-## Help!?
+### `Control + C`
 
-```shell
-psql --help
-```
+This will **terminate execution** of the currently running _command_ and create a _new prompt_.
 
-```shell
-man psql
-```
+- For _PowerShell_ users, `Control + C` is also used to copy text - and will only work to terminate a process when the context is not ambiguous (such as when there is no text selected to copy).
+
+`NOTE`: inside _linux_ terminals, you must use `Control + Shift + C` to **copy text** from the terminal to the clipboard. And `Control + Shift + V` to paste.
 
 &nbsp;
 
-Here's something...
+### `Control + Z` & `fg` (\*nix based terminals only)
 
-<img src="./Resources/Memes/the_program_paradox.jpg" width=450>
+There may be times when you need to _multitask_, allowing a process or command to run in the background while you work on another.
+
+Pressing `Control + Z` places the current process in a background task and returns you to the command line, where you can continue your work.
+
+When you need to shift focus back to the background task, you can use `fg` to restore it.
+
+- However, in some operating systems like _fedora_, it tends to **suspend** the process instead.
 
 &nbsp;
 
-Until Next Time...✌️
+### `Control + D`
+
+To exit the terminal.
+
+- Or you can just type `exit`
+
+&nbsp;
+
+For more shortcuts, read the documentation for your particular OS/Application.
+
+&nbsp;
+
+## Basic Bash Commands
+
+Bash stands for **Bourne Again SHell**, and is arguably the _most common shell_ you will encounter in _Unix-like_ environments.
+
+- `pwd`: Prints the **current working directory** to the terminal.
+  - The "working directory" refers to the directory the terminal is currently _pointed at_.
+
+&nbsp;
+
+- `cd`: Allows you to **change directories**.
+
+  ```bash
+  cd ./to-another-folder
+  ```
+
+  - The single dot(`.`) represents the current directory.
+
+  - You can use the double-dot (`..`) syntax to **move up to the parent** directory.
+    - `../..`: Go back 2 directories.
+    - `../../..`: Go back 3 directories.
+
+  - You can use dash (`-`) to **go back** to the previous working directory.
+
+  - You can specify an **absolute path**, prefixed with a forward slash (`/`)
+    - Or a **relative path** with _no prefix_.
+
+  - `~`: Represents the **home** folder.
+
+&nbsp;
+
+- `ls`: **Lists the contents** of your _current working directory_.
+  - `-a` Flag: To see **hidden files**.
+
+    ```bash
+    ls -a
+    ```
+
+  - `-l` Flag: To see files and folder in a **long list format**.
+
+    ```bash
+    ls -l
+    ```
+
+    Or,
+
+    ```bash
+    ls -la
+    ```
+
+&nbsp;
+
+- `find`: To view the current folder **structure**.
+
+  ```bash
+  find
+  ```
+
+  - To view the structure of a specific folder.
+
+    ```bash
+    find folder-name
+    ```
+
+  - To find a specific file or folder by its name.
+
+    ```bash
+    find -name file-or-folder-name
+    ```
+
+  - Search for files by name _pattern_.
+
+    ```bash
+    find . -name "*.txt"
+    ```
+
+    - `*` is a wildcard for _all_.
+
+  `NOTE:` You can also use `locate` or `plocate` to search for files and folders.
+
+  `NOTE:` Use `tree` for a better looking structure.
+
+&nbsp;
+
+- `more`: Display file contents **one screen at a time**, with _limited backward scrolling_ and _basic navigation_.
+
+  ```bash
+  more Readme.md
+  ```
+
+  - Use the Spacebar key to see more.
+  - Press `q` to quit.
+
+&nbsp;
+
+- `less`: View file contents **one page at a time** with _navigation_ options, including _scrolling_ backward and _searching_.
+
+  ```bash
+  less Readme.md
+  ```
+
+  - Use the Spacebar key to see more.
+  - Press `q` to quit.
+
+&nbsp;
+
+- `cat`: Show the **entire file content at once** without scrolling or navigation.
+
+  ```bash
+  cat Readme.md
+  ```
+
+  - Useful for smaller files.
+
+&nbsp;
+
+- `mkdir`: **Creates a new directory**/folder.
+
+  ```bash
+  mkdir directory-one
+  ```
+
+  - To create a new directory inside an existing directory.
+
+    ```bash
+    mkdir existing-dir/new-dir-name
+    ```
+
+&nbsp;
+
+- `rmdir`: Remove an empty directory.
+
+  ```bash
+  rmdir directory-one
+  ```
+
+&nbsp;
+
+- `touch`: **Creates a new file**.
+
+  ```bash
+  touch Readme.md
+  ```
+
+  - To create a file inside an existing directory.
+
+    ```bash
+    mkdir existing-dir/new-file-name
+    ```
+
+&nbsp;
+
+- `mv`: Allows you to **move a file** _or_ **directory** (_rename_, too.)
+  - it takes the _old file name_ followed by the _new file name_.
+
+    ```bash
+    mv redme.md Readme.md
+    ```
+
+    Or,
+
+    ```bash
+    mv old-folder to-the-new-folder
+    ```
+
+&nbsp;
+
+- `cp`: To **copy a file** _or_ **directory** to a new location.
+  - it takes the _file name_ followed by _a path to the new location_.
+
+    ```bash
+    cp this-file ./to-this-folder
+    ```
+
+    Or,
+
+    ```bash
+    cp this-file ../to-a-parent-folder
+    ```
+
+  - `-r` Flag (recursively): Use this flag to ensure that every single file is copied.
+
+&nbsp;
+
+- `rm`: Allows you to **remove a file** (_delete_).
+
+  ```bash
+  rm Readme.md
+  ```
+
+  - `-r` Flag (recursively): **Removes a directory** along with its contents.
+
+    ```bash
+    rm -r this-folder
+    ```
+
+  - `-f` Flag (forcefully): Sometimes a _file_ or _folder_ _might be protected_, and you'll need to include this flag in order to remove a _file_ or _directory_.
+
+  `NOTE`: Use `rm -fr` **very carefully!!**
+
+&nbsp;
+
+- `echo`: Bash equivalent of a `console.log()` _or_ the `print()` function.
+  - it takes a _string argument_, wrapped in quotes, and prints it to the terminal.
+
+  - `>` Symbol: it allows you to _specify a filename_ to **create or overwrite with the new string**.
+
+    ```bash
+    echo "i, existed." > readme.md
+    ```
+
+    - `>>` Symbol: Use it to **append to a file**.
+
+&nbsp;
+
+- `man`: To see the **manual** for nearly any command.
+
+  ```bash
+  man whoami
+  ```
+
+  - Press `q` to quit.
+
+&nbsp;
+
+- `--help` Flag: For **quick help** with any command.
+
+  ```bash
+  whoami --help
+  ```
+
+&nbsp;
+
+## Command Options & Flags
+
+Options, or flags, are **special arguments** you can pass to a command that **affect the way it behaves**.
+
+The two terms are used _interchangeably_.
+
+- Though "flags" tends to be used more specifically for options that serve as an _on/off_ toggle.
+
+&nbsp;
+
+### Command Options
+
+Options are typically prefixed with one(`-`) or two hyphen (`--`) symbols, which helps provide a visual distinction between an **option** and an **argument**.
+
+&nbsp;
+
+#### Long Form Syntax(`--`)
+
+Many applications, such as `ls`, accept a `--version` flag, which prints the current version of the application to the terminal instead of running the application's commands.
+
+Many applications also offer a `--help` flag, which prints instructions on how to use the application.
+
+&nbsp;
+
+#### The Short Form Syntax(`-`)
+
+The _one-hyphen_, or "_short-form_", syntax typically **uses options that are _a single letter_**.
+
+- For example, the `-a` flag with `ls` _lists all files_, including hidden files that start with a dot (`.`), like `.env`.
+
+The advantage of these short options is that you can **chain multiple flags together**.
+
+instead of `ls --all --human-readable --size` you can use the single letters all at once with `ls -ahs`.
+
+&nbsp;
+
+#### Passing Values to Command Options
+
+Some options expect a value to be passed to them.
+
+How you pass that value _depends_ on whether the option **_requires_ a value**, _or_ only **accepts one _optionally_**.
+
+&nbsp;
+
+When a _short-form_(`-`) option **requires** a value, you typically _separate the value_ with a space(` `).
+
+- For example, here is the _short-form_ option for setting the `width` of the `ls` result:
+
+  ```bash
+  ls -w 50
+  ```
+
+&nbsp;
+
+When a _long-form_(`--`) option **requires** a value, GNU tools like ls accept the value **either** after an equal(`=`) symbol, _or_ separated by a space(` `).
+
+- Both of these commands set the same width:
+
+  ```bash
+  ls --width=50
+
+  ls --width 50
+  ```
+
+&nbsp;
+
+Some _long-form_(`--`) options only accept a value **optionally**.
+
+For these, the **value must be attached to the option** with an equal(`=`) symbol.
+
+- For example, the `--color` option of `ls` can be used on its own, _or_ with a value that includes or excludes colors:
+
+  ```bash
+  ls --color=never
+  ```
+
+  - if you wrote `ls --color never` instead, `ls` would treat `never` as a **positional argument**, the name of a file to list, rather than as the _value_ of `--color`.
+
+This distinction is important to know, to **avoid passing an _option value_ as a _positional argument_** by _mistake_.
+
+&nbsp;
+
+if you are ever unsure, remember you can usually use the `--help` flag to see the expected syntax for options.
+
+Or, just use the equal(`=`) symbol to pass in the _option value_ in _long-form_(`--`) options.
+
+&nbsp;
+
+## System Language & Keyboard Settings
+
+Many programming tools expect commands to use standard **English keyboard characters**.
+
+in _Bash_ and _PostgreSQL_, this is especially important for symbols like semicolons (`;`), quotation marks, slashes, and other special characters.
+
+if your operating system or keyboard layout uses a _non-English_ language configuration, some characters may behave differently than expected.
+
+This can lead to confusing errors when entering SQL commands or terminal commands.
+
+Characters to look out for:
+
+```pseudo
+; : / \ | ' " $ { } [ ] ( )
+```
+
+Switch to the **English (US)** keyboard layout for a frictionless experience.
+
+`NOTE:` Some non-English layouts treat characters like `'` and `"` as **dead keys**, meaning they wait for a _follow-up_ keystroke instead of typing immediately.
+
+&nbsp;
+
+##
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
 
 &nbsp;
